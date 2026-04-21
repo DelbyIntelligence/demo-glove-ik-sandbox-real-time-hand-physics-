@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GLOVE-IK-SANDBOX: Real-Time Hand Physics Retargeting Arena with Predictive Ghost Hands - Interactive physics-based hand manipulation sandbox with IK solvers and ML prediction" />
+    <title>GLOVE-IK-SANDBOX | Delby AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        overflow: hidden;
+      }
+
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #0f172a;
+        z-index: 9999;
+      }
+
+      #loading h1 {
+        color: #64ffda;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(100, 255, 218, 0.2);
+        border-top-color: #64ffda;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .loading-text {
+        margin-top: 20px;
+        color: #94a3b8;
+        font-size: 14px;
+      }
+    </style>
+    <script type="module" crossorigin src="/demo-glove-ik-sandbox-real-time-hand-physics-/assets/index-KZurvW0u.js"></script>
+    <link rel="modulepreload" crossorigin href="/demo-glove-ik-sandbox-real-time-hand-physics-/assets/react-yfL0ty4i.js">
+    <link rel="modulepreload" crossorigin href="/demo-glove-ik-sandbox-real-time-hand-physics-/assets/three-BoJ3-RiW.js">
+    <link rel="modulepreload" crossorigin href="/demo-glove-ik-sandbox-real-time-hand-physics-/assets/rapier-BnKsw7n9.js">
+    <link rel="stylesheet" crossorigin href="/demo-glove-ik-sandbox-real-time-hand-physics-/assets/index-Dz5ZuwS_.css">
+  </head>
+  <body>
+    <div id="loading">
+      <h1>GLOVE-IK-SANDBOX</h1>
+      <div class="spinner"></div>
+      <p class="loading-text">Loading physics engine & IK solvers...</p>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Hide loading screen once app is ready
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.style.opacity = '0';
+            loading.style.transition = 'opacity 0.5s';
+            setTimeout(() => loading.remove(), 500);
+          }
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
